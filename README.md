@@ -1,73 +1,111 @@
 
-# SQL Data Warehouse & Analytics Project
+# SQL Data Warehouse Project
 
-## Project Overview
+## 🎯 Project Overview
 
-Welcome to my **SQL Data Warehouse & Analytics Project**!
+This project demonstrates the design and implementation of a modern data warehouse using Microsoft SQL Server. It integrates data from two source systems (CRM and ERP), processes it through a three-layer Medallion Architecture and prepares business-ready datasets for analytical queries.
 
-This project focuses on designing and building a modern data warehouse using **Microsoft SQL Server**. It covers the key stages of a data engineering workflow, from collecting and cleaning raw data to integrating it into a structured data model and generating meaningful business insights.
+The project demonstrates practical skills in SQL development, ETL processes, data integration, data modeling and data quality validation.
 
-The project demonstrates practical skills in SQL development, ETL processes, data integration, data modeling and analytical reporting.
+## Architecture
 
----
+The data warehouse follows the Medallion Architecture, consisting of three layers: Bronze, Silver and Gold.
 
-## Project Objectives
 
-The project is divided into two main areas:
+## Bronze Layer – Raw Data Ingestion
 
-### 1. Data Warehouse Development (Data Engineering)
+The Bronze Layer stores raw data extracted from the CRM and ERP source files (CSV).
 
-**Goal**
+### Key Activities:
 
-Build a modern SQL Server data warehouse that brings together sales data from different business systems and makes it ready for analysis and reporting.
+- Import raw CSV files into SQL Server using BULK INSERT.
 
-**Key Requirements**
+- Preserve source data without applying cleaning or transformations.
 
-- **Data Sources:** Import data from two source systems (ERP and CRM), provided in CSV format.
-- **Data Cleaning:** Identify and resolve data quality issues to ensure reliable and consistent information.
-- **Data Integration:** Combine data from both sources into a unified and well-structured data model.
-- **Data Scope:** Work with the latest available dataset. Historical data tracking is outside the scope of this project.
-- **Documentation:** Document the data model and its structure to make it understandable for both business users and technical teams.
+- Maintain original records for traceability and data quality investigations.
 
-### 2. Business Intelligence & Analytics (Data Analytics)
+- Implement stored procedures for automated data loading.
 
-**Goal**
 
-Use SQL to explore the integrated data and generate insights that support business analysis and decision-making.
+## Silver Layer – Data Cleaning & Transformation
 
-**Key Analysis Areas**
+The Silver Layer is responsible for cleaning, standardizing, validating and integrating the raw data from the Bronze Layer.
 
-- **Customer Insights:** Understand customer behavior and purchasing patterns.
-- **Product Analysis:** Evaluate product performance and identify key trends.
-- **Sales Analysis:** Explore sales performance and identify important sales trends.
+### Key Activities:
 
-The resulting insights will help provide a clearer understanding of business performance and support informed decision-making.
+- Remove duplicate records and unwanted spaces.
 
----
+- Handle missing values and NULL entries.
 
-## Technologies & Tools
+- Standardize data formats and inconsistent values.
 
-- **Database:** Microsoft SQL Server
-- **Query Language:** SQL
-- **Data Sources:** CSV files (ERP & CRM)
-- **Version Control:** Git & GitHub
-- **Documentation & Planning:** Notion
+- Validate primary keys and data consistency.
 
----
+- Handle invalid dates and incorrect numerical values.
 
-## Project Scope
+- Apply transformations to customer, product and sales datasets.
 
-This project covers the development of a complete data warehouse workflow, including:
+- Integrate data from CRM and ERP sources.
 
-1. Requirements analysis
-2. Data architecture design
-3. Data source exploration
-4. Data cleaning and transformation
-5. Data integration and modeling
-6. SQL-based analytics
-7. Project documentation
+- Add metadata columns to track record creation, updates and source systems.
 
----
+## Gold Layer – Business-Ready Data Modelling
+
+The Gold Layer provides business-ready analytical datasets through SQL Views. It follows a dimensional modelling approach, organizing the integrated data into fact and dimension views.
+
+### Key Activities:
+
+- Identify Business Objects (Customers, Products, Sales) and create analytical SQL Views.
+
+- Develop customer and product dimension views.
+
+- Build a sales fact view.
+
+- Implement surrogate keys for dimensional relationships.
+
+- Validate relationships between fact and dimension views using integrity checks.
+
+## 📂 Data Sources
+
+The project uses two source systems containing sales-related information. The data is provided in CSV format and integrated into a unified data warehouse.
+Please check the dataset folder in this repo to get the data.
+
+## Data Warehouse Workflow
+
+The overall data processing workflow follows these steps:
+- Extract: Collect raw CSV files from CRM and ERP.
+- Load Bronze: Import source data into raw tables.
+- Transform & Load Silver: Clean, standardize, validate and integrate the data.
+- Build Gold: Create analytical SQL Views using fact and dimension modelling.
+- Validate: Perform data quality and referential integrity checks.
+
+## Project Planning & Documentation
+
+Project planning and progress tracking were managed using Notion. The project was divided into different phases, with tasks organized and progress tracked throughout implementation.
+
+![Project Plan](documents/project_plan_notion.png)
+
+The complete data flow and architecture were documented using Draw.io to visualize the movement of data from source systems through the Bronze, Silver and Gold layers.
+
+![Data Architecture](documents/complete_data_flow.png)
+
+## Project Scope & Limitations
+
+- Focuses on the latest available dataset.
+- Historical data tracking is outside the scope of this implementation.
+- The Gold Layer exposes analytical datasets through SQL Views.
+
+## Key Learning Outcomes
+
+- Designing a SQL Server data warehouse.
+- Implementing multi-layer data architecture.
+- Developing SQL-based ETL processes and stored procedures.
+- Cleaning and transforming real-world datasets.
+- Integrating data from multiple source systems.
+- Applying dimensional data modelling concepts.
+- Creating analytical SQL Views.
+- Performing data quality and integrity checks.
+- Planning, documenting, and tracking a data engineering project.
 
 ## 👤 Author
 
